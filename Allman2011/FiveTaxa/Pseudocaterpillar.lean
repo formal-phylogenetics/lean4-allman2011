@@ -356,9 +356,11 @@ private theorem tables_pse_order : ∀ a ∈ ({1, 2, 4, 5, 8} : Finset ℕ),
     first
       | (intro _; decide)
       | (intro hm; exact absurd hm (by decide))
-      | (intro h; have h₁ := h σ₁ hσ₁; have h₂ := h σ₂ hσ₂; have h₃ := h σ₃ hσ₃; exfalso;
-          linarith)
-      | (intro _ σ hσ; obtain ⟨_, _, _, _, _, _⟩ := equation6 σ hσ; linarith)
+      | (intro h; have h₁ := (h σ₁ hσ₁).lt; have h₂ := (h σ₂ hσ₂).lt; have h₃ := (h σ₃ hσ₃).lt
+         exfalso; linarith)
+      | (intro _ σ hσ; obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆⟩ := equation6 σ hσ
+         replace h₁ := h₁.lt; replace h₂ := h₂.lt; replace h₃ := h₃.lt; replace h₄ := h₄.lt
+         replace h₅ := h₅.lt; replace h₆ := h₆.lt; exact gt_iff_lt.2 (by linarith))
 
 /-- Section 4.2.3: there are no inequalities `u_i > u_j` holding for all branch lengths other than
 those implied by (6) and the equalities of Table 3. -/
@@ -375,6 +377,8 @@ theorem pseudocaterpillar_minClass (σ : SpeciesTree (Fin 5))
     (hσ : σ.clusters = pseudocaterpillar5) :
     {i ∈ Icc 1 15 | ∀ j ∈ Icc 1 15, u σ i ≤ u σ j} = {5, 6, 7, 9, 10, 12, 14, 15} := by
   obtain ⟨h12, h14, h18, h25, h45, h85⟩ := equation6 σ hσ
+  replace h12 := h12.lt; replace h14 := h14.lt; replace h18 := h18.lt; replace h25 := h25.lt
+  replace h45 := h45.lt; replace h85 := h85.lt
   obtain ⟨-, -, e3, -, e13, -, e6, e7, e9, e10, e12, e14, e15, -, e11⟩ := equation13 σ hσ
   have K : ∀ j ∈ Icc 1 15, u σ 5 ≤ u σ j := by
     intro j hj

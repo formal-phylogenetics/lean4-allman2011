@@ -684,17 +684,17 @@ theorem table6 (σ : SpeciesTree (Fin 5)) :
     fun h => ?_, fun h => ?_⟩
   · -- `P₂`: `u₁ - u₂ = (1 - Z)/3`
     obtain ⟨hZ, hZ1, e1, e2⟩ := appc_vals2 σ h
-    linarith
+    exact gt_iff_lt.2 (by linarith)
   · -- `P₃`: `u₃ - u₁ = (1 - Z⁶)/18`
     obtain ⟨hZ, hZ1, e1, e3⟩ := appc_vals3 σ h
     have hZ6 := pow_lt_one₀ hZ.le hZ1 (by norm_num : (6 : ℕ) ≠ 0)
-    linarith
+    exact gt_iff_lt.2 (by linarith)
   · -- `P₄`: `u₁ - u₂ = (1 - Y)²(2 + Y)/6`, `u₂ - u₇ = Y(1 - Y²)/6`
     obtain ⟨hY, hY1, e1, e2, e7⟩ := appc_vals4 σ h
     generalize exp (-σ.length {0, 1, 2}) = Y at hY hY1 e1 e2 e7
     have k1 : 0 < (1 - Y) ^ 2 * (2 + Y) := mul_pos (pow_pos (by linarith) 2) (by linarith)
     have k2 : 0 < Y * (1 - Y ^ 2) := mul_pos hY (by nlinarith)
-    exact ⟨by linarith, by linarith⟩
+    exact ⟨gt_iff_lt.2 (by linarith), gt_iff_lt.2 (by linarith)⟩
   · -- `P₅`: `u₁ - u₂ = (1 - Y)(1 - 2X/3)`, `u₁ - u₄ = (1 - X)(1 - 2Y/3)`, `u₂ - u₅ = Y(1 - X)/3`,
     -- `u₄ - u₅ = X(1 - Y)/3`
     obtain ⟨hX, hX1, hY, hY1, e1, e2, e4, e5⟩ := appc_vals5 σ h
@@ -704,7 +704,8 @@ theorem table6 (σ : SpeciesTree (Fin 5)) :
     have k2 : 0 < (1 - X) * (1 - 2 / 3 * Y) := mul_pos (by linarith) (by linarith)
     have k3 : 0 < Y * (1 - X) := mul_pos hY (by linarith)
     have k4 : 0 < X * (1 - Y) := mul_pos hX (by linarith)
-    exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+    exact ⟨gt_iff_lt.2 (by linarith), gt_iff_lt.2 (by linarith),
+      gt_iff_lt.2 (by linarith), gt_iff_lt.2 (by linarith)⟩
   · -- `P₆` (the balanced tree with `Z = 1`): `u₁ - u₂ = (k₁ + k₂)/6`, `u₁ - u₄ = k₃`,
     -- `u₂ - u₅ = k₄/3`, `u₄ - u₅ = k₅/6`, `u₅ - u₇ = k₆/6`
     obtain ⟨hX, hX1, hY, hY1, e1, e2, e4, e5, e7⟩ := appc_vals6 σ h
@@ -718,14 +719,16 @@ theorem table6 (σ : SpeciesTree (Fin 5)) :
     have k4 : 0 < Y * (1 - X) := mul_pos hY (by linarith)
     have k5 : 0 < X * ((1 - Y) ^ 2 * (2 + Y)) := mul_pos hX k2
     have k6 : 0 < X * Y * (1 - Y ^ 2) := mul_pos (mul_pos hX hY) hY2
-    exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith⟩
+    exact ⟨gt_iff_lt.2 (by linarith), gt_iff_lt.2 (by linarith),
+      gt_iff_lt.2 (by linarith), gt_iff_lt.2 (by linarith), gt_iff_lt.2 (by linarith)⟩
   · -- `P₇`: `u₁ - u₂ = u₈ - u₄ = X(1 - Z⁶)/18`, `u₁ - u₈ = u₂ - u₄ = (1 - X)/3`
     obtain ⟨hX, hX1, hZ, hZ1, e1, e2, e4, e8⟩ := appc_vals7 σ h
     generalize exp (-σ.length {0, 1}) = X at hX hX1 e1 e2 e4 e8
     generalize exp (-σ.length {0, 1, 3, 4}) = Z at hZ hZ1 e1 e2 e4 e8
     have hZ6 : Z ^ 6 < 1 := pow_lt_one₀ hZ.le hZ1 (by norm_num)
     have k1 : 0 < X * (1 - Z ^ 6) := mul_pos hX (by linarith)
-    exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+    exact ⟨gt_iff_lt.2 (by linarith), gt_iff_lt.2 (by linarith),
+      gt_iff_lt.2 (by linarith), gt_iff_lt.2 (by linarith)⟩
   · -- `P₈`: `u₁ - u₂ = (1 - Z)/3 + Z(1 - Y)²(2 + Y)/6`, `u₂ - u₇ = YZ(1 - Y²)/6`
     obtain ⟨hY, hY1, hZ, hZ1, e1, e2, e7⟩ := appc_vals8 σ h
     generalize exp (-σ.length {0, 1, 2}) = Y at hY hY1 e1 e2 e7
@@ -734,7 +737,7 @@ theorem table6 (σ : SpeciesTree (Fin 5)) :
     have k1 : 0 < Z * ((1 - Y) ^ 2 * (2 + Y)) :=
       mul_pos hZ (mul_pos (pow_pos (by linarith) 2) (by linarith))
     have k2 : 0 < Y * Z * (1 - Y ^ 2) := mul_pos (mul_pos hY hZ) hY2
-    exact ⟨by linarith, by linarith⟩
+    exact ⟨gt_iff_lt.2 (by linarith), gt_iff_lt.2 (by linarith)⟩
   · -- `P₉`: `u₁ - u₂ = (1 - Y)²(2 + Y)/6`, `u₃ - u₂ = Y³(1 - Z⁶)/18`, `u₂ - u₇ = Y(1 - Y²)/6`
     obtain ⟨hY, hY1, hZ, hZ1, e1, e2, e3, e7⟩ := appc_vals9 σ h
     generalize exp (-σ.length {0, 1, 2}) = Y at hY hY1 e1 e2 e3 e7
@@ -744,7 +747,8 @@ theorem table6 (σ : SpeciesTree (Fin 5)) :
     have k1 : 0 < (1 - Y) ^ 2 * (2 + Y) := mul_pos (pow_pos (by linarith) 2) (by linarith)
     have k2 : 0 < Y ^ 3 * (1 - Z ^ 6) := mul_pos (pow_pos hY 3) (by linarith)
     have k3 : 0 < Y * (1 - Y ^ 2) := mul_pos hY hY2
-    exact ⟨by linarith, by linarith, by linarith⟩
+    exact ⟨gt_iff_lt.2 (by linarith), gt_iff_lt.2 (by linarith),
+      gt_iff_lt.2 (by linarith)⟩
 
 /-- **Table 7** (`T:poly2`), equivalence classes: for each nonbinary representative `P_k`, two gene trees have
 the same probability for all branch lengths exactly when they lie in the same class of Table 7. -/
@@ -795,32 +799,38 @@ theorem appendixC_leastClass (σ : SpeciesTree (Fin 5)) :
       (by decide) (by simp) C hCm]
     decide
   · -- `P₂`: `u₂ < u₁`
-    have := t2 h
+    have := (t2 h).lt
     rw [appc_C_eq (u σ) (polytomyClass 2) 2 {1} (appc_cls 2 (by decide) σ h) (by decide)
       (by decide) (fun r hr => by rw [mem_singleton.1 hr]; linarith) C hCm]
     decide
   · -- `P₃`: `u₁ < u₃`
-    have := t3 h
+    have := (t3 h).lt
     rw [appc_C_eq (u σ) (polytomyClass 3) 1 {3} (appc_cls 3 (by decide) σ h) (by decide)
       (by decide) (fun r hr => by rw [mem_singleton.1 hr]; linarith) C hCm]
     decide
   · -- `P₅`: `u₅ < u₂, u₄ < u₁`
     obtain ⟨h12, h14, h25, h45⟩ := t5 h
+    replace h12 := h12.lt; replace h14 := h14.lt; replace h25 := h25.lt; replace h45 := h45.lt
     rw [appc_C_eq (u σ) (polytomyClass 5) 5 {1, 2, 4} (appc_cls 5 (by decide) σ h) (by decide)
       (by decide) (fun r hr => by fin_cases hr <;> linarith) C hCm]
     decide
   · -- `P₇`: `u₄ < u₂, u₈ < u₁`
     obtain ⟨h12, h18, h24, h84⟩ := t7 h
+    replace h12 := h12.lt; replace h18 := h18.lt; replace h24 := h24.lt; replace h84 := h84.lt
     rw [appc_C_eq (u σ) (polytomyClass 7) 4 {1, 2, 8} (appc_cls 7 (by decide) σ h) (by decide)
       (by decide) (fun r hr => by fin_cases hr <;> linarith) C hCm]
     decide
   · -- pseudocaterpillar: inequalities (6)
     obtain ⟨h12, h14, h18, h25, h45, h85⟩ := equation6 σ h
+    replace h12 := h12.lt; replace h14 := h14.lt; replace h18 := h18.lt; replace h25 := h25.lt
+    replace h45 := h45.lt; replace h85 := h85.lt
     rw [appc_C_eq (u σ) pseudocaterpillarClass 5 {1, 2, 4, 8} (appc_pse_cls σ h) (by decide)
       (by decide) (fun r hr => by fin_cases hr <;> linarith) C hCm]
     decide
   · -- caterpillar: inequalities (5)
     obtain ⟨h12, h14, h25, h45, h57, h32, h36, h65⟩ := equation5 σ h
+    replace h12 := h12.lt; replace h14 := h14.lt; replace h25 := h25.lt; replace h45 := h45.lt
+    replace h57 := h57.lt; replace h32 := h32.lt; replace h36 := h36.lt; replace h65 := h65.lt
     have hc := appc_C_eq (u σ) caterpillarClass 7 {1, 2, 3, 4, 5, 6} (appc_cat_cls σ h)
       (by decide) (by decide) (fun r hr => by fin_cases hr <;> linarith) C hCm
     rw [appc_C2_eq (u σ) caterpillarClass 7 5 {1, 2, 3, 4, 6} (appc_cat_cls σ h) (by decide)
@@ -829,6 +839,8 @@ theorem appendixC_leastClass (σ : SpeciesTree (Fin 5)) :
     decide
   · -- balanced: inequalities (4)
     obtain ⟨h12, h14, h25, h45, h57⟩ := equation4 σ h
+    replace h12 := h12.lt; replace h14 := h14.lt; replace h25 := h25.lt; replace h45 := h45.lt
+    replace h57 := h57.lt
     have hc := appc_C_eq (u σ) balancedClass 7 {1, 2, 4, 5} (appc_bal_cls σ h)
       (by decide) (by decide) (fun r hr => by fin_cases hr <;> linarith) C hCm
     rw [appc_C2_eq (u σ) balancedClass 7 5 {1, 2, 4} (appc_bal_cls σ h) (by decide)
@@ -837,6 +849,7 @@ theorem appendixC_leastClass (σ : SpeciesTree (Fin 5)) :
     decide
   · -- `P₄`: `u₇ < u₂ < u₁`
     obtain ⟨h12, h27⟩ := t4 h
+    replace h12 := h12.lt; replace h27 := h27.lt
     have hc := appc_C_eq (u σ) (polytomyClass 4) 7 {1, 2} (appc_cls 4 (by decide) σ h)
       (by decide) (by decide) (fun r hr => by fin_cases hr <;> linarith) C hCm
     rw [appc_C2_eq (u σ) (polytomyClass 4) 7 2 {1} (appc_cls 4 (by decide) σ h) (by decide)
@@ -845,6 +858,8 @@ theorem appendixC_leastClass (σ : SpeciesTree (Fin 5)) :
     decide
   · -- `P₆`: `u₇ < u₅ < u₂, u₄ < u₁`
     obtain ⟨h12, h14, h25, h45, h57⟩ := t6 h
+    replace h12 := h12.lt; replace h14 := h14.lt; replace h25 := h25.lt; replace h45 := h45.lt
+    replace h57 := h57.lt
     have hc := appc_C_eq (u σ) (polytomyClass 6) 7 {1, 2, 4, 5} (appc_cls 6 (by decide) σ h)
       (by decide) (by decide) (fun r hr => by fin_cases hr <;> linarith) C hCm
     rw [appc_C2_eq (u σ) (polytomyClass 6) 7 5 {1, 2, 4} (appc_cls 6 (by decide) σ h)
@@ -853,6 +868,7 @@ theorem appendixC_leastClass (σ : SpeciesTree (Fin 5)) :
     decide
   · -- `P₈`: `u₇ < u₂ < u₁`
     obtain ⟨h12, h27⟩ := t8 h
+    replace h12 := h12.lt; replace h27 := h27.lt
     have hc := appc_C_eq (u σ) (polytomyClass 8) 7 {1, 2} (appc_cls 8 (by decide) σ h)
       (by decide) (by decide) (fun r hr => by fin_cases hr <;> linarith) C hCm
     rw [appc_C2_eq (u σ) (polytomyClass 8) 7 2 {1} (appc_cls 8 (by decide) σ h) (by decide)
@@ -861,6 +877,7 @@ theorem appendixC_leastClass (σ : SpeciesTree (Fin 5)) :
     decide
   · -- `P₉`: `u₇ < u₂ < u₁, u₃`
     obtain ⟨h12, h32, h27⟩ := t9 h
+    replace h12 := h12.lt; replace h32 := h32.lt; replace h27 := h27.lt
     have hc := appc_C_eq (u σ) (polytomyClass 9) 7 {1, 2, 3} (appc_cls 9 (by decide) σ h)
       (by decide) (by decide) (fun r hr => by fin_cases hr <;> linarith) C hCm
     rw [appc_C2_eq (u σ) (polytomyClass 9) 7 2 {1, 3} (appc_cls 9 (by decide) σ h) (by decide)

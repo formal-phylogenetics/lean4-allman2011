@@ -281,7 +281,7 @@ theorem p78_twoClade (hτ : τ.clusters ∈ p78_caterpillars) :
 
 /-- Inequality (5): `ℙ(T₃) > ℙ(T₂)` on `((((a,b),c),d),e)`. -/
 theorem p78_sign_cat0 (hτ : τ.clusters = caterpillar5) : u τ 2 < u τ 3 :=
-  (equation5 τ hτ).2.2.2.2.2.1
+  (equation5 τ hτ).2.2.2.2.2.1.lt
 
 /-- `ℙ(T₂) > ℙ(T₃)` on `((((a,b),c),e),d)`: permuting the labels `d ↔ e` exchanges `T₂` and
 `T₃`. -/

@@ -73,6 +73,8 @@ theorem ac2_flip_surj : ∀ j ∈ Icc 1 15, ∃ i ∈ Icc 1 15, ac2_idxFlip i = 
 theorem ac2_P6_leastClass (τ : SpeciesTree (Fin 5)) (h : τ.clusters = polytomy5 6) :
     cls_leastClass τ = {7, 8, 10, 11, 14, 15} := by
   obtain ⟨h12, h14, h25, h45, h57⟩ := (table6 τ).2.2.2.2.1 h
+  replace h12 := h12.lt; replace h14 := h14.lt; replace h25 := h25.lt; replace h45 := h45.lt
+  replace h57 := h57.lt
   obtain ⟨-, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15⟩ :=
     rootingDist5_2_8 τ h
   have q3 : u τ 3 = u τ 2 := by rw [e3, e2]

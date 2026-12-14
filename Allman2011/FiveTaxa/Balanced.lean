@@ -341,8 +341,10 @@ private theorem tables_bal_order : ∀ a ∈ ({1, 2, 4, 5, 7} : Finset ℕ),
     first
       | (intro _; decide)
       | (intro hm; exact absurd hm (by decide))
-      | (intro h; have h₁ := h σ₁ hσ₁; have h₂ := h σ₂ hσ₂; exfalso; linarith)
-      | (intro _ σ hσ; obtain ⟨_, _, _, _, _⟩ := equation4 σ hσ; linarith)
+      | (intro h; have h₁ := (h σ₁ hσ₁).lt; have h₂ := (h σ₂ hσ₂).lt; exfalso; linarith)
+      | (intro _ σ hσ; obtain ⟨h₁, h₂, h₃, h₄, h₅⟩ := equation4 σ hσ
+         replace h₁ := h₁.lt; replace h₂ := h₂.lt; replace h₃ := h₃.lt; replace h₄ := h₄.lt
+         replace h₅ := h₅.lt; exact gt_iff_lt.2 (by linarith))
 
 /-- Section 4.2.1: there are no inequalities `u_i > u_j` holding for all branch lengths other than
 those implied by (4) and the equalities of Table 1. -/
@@ -363,6 +365,8 @@ theorem balanced_extremeClasses (σ : SpeciesTree (Fin 5)) (hσ : σ.clusters = 
       {5, 6, 9, 12} ∧
     {i ∈ Icc 1 15 | ∀ j ∈ Icc 1 15, u σ j ≤ u σ i} = {1} := by
   obtain ⟨h12, h14, h25, h45, h57⟩ := equation4 σ hσ
+  replace h12 := h12.lt; replace h14 := h14.lt; replace h25 := h25.lt; replace h45 := h45.lt
+  replace h57 := h57.lt
   obtain ⟨-, -, e3, -, e13, -, e6, e9, e12, -, e8, e10, e11, e14, e15⟩ := equation11 σ hσ
   have K1 : ∀ j ∈ Icc 1 15, u σ 7 ≤ u σ j := by
     intro j hj

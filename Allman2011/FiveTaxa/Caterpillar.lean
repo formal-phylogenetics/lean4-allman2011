@@ -427,9 +427,12 @@ private theorem tables_cat_order : ∀ a ∈ ({1, 2, 3, 4, 5, 6, 7} : Finset ℕ
     first
       | (intro _; decide)
       | (intro hm; exact absurd hm (by decide))
-      | (intro h; have h₁ := h σ₁ hσ₁; have h₂ := h σ₂ hσ₂; have h₃ := h σ₃ hσ₃; exfalso;
-          linarith)
-      | (intro _ σ hσ; obtain ⟨_, _, _, _, _, _, _, _⟩ := equation5 σ hσ; linarith)
+      | (intro h; have h₁ := (h σ₁ hσ₁).lt; have h₂ := (h σ₂ hσ₂).lt; have h₃ := (h σ₃ hσ₃).lt
+         exfalso; linarith)
+      | (intro _ σ hσ; obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈⟩ := equation5 σ hσ
+         replace h₁ := h₁.lt; replace h₂ := h₂.lt; replace h₃ := h₃.lt; replace h₄ := h₄.lt
+         replace h₅ := h₅.lt; replace h₆ := h₆.lt; replace h₇ := h₇.lt; replace h₈ := h₈.lt
+         exact gt_iff_lt.2 (by linarith))
 
 /-- Section 4.2.2: there are no inequalities `u_i > u_j` holding for all branch lengths other than
 those implied by (5) and the equalities of Table 2. -/
@@ -448,6 +451,8 @@ theorem caterpillar_extremeClasses (σ : SpeciesTree (Fin 5)) (hσ : σ.clusters
     {i ∈ Icc 1 15 | u σ 7 < u σ i ∧ ∀ j ∈ Icc 1 15, u σ 7 < u σ j → u σ i ≤ u σ j} =
       {5, 12} := by
   obtain ⟨h12, h14, h25, h45, h57, h32, h36, h65⟩ := equation5 σ hσ
+  replace h12 := h12.lt; replace h14 := h14.lt; replace h25 := h25.lt; replace h45 := h45.lt
+  replace h57 := h57.lt; replace h32 := h32.lt; replace h36 := h36.lt; replace h65 := h65.lt
   obtain ⟨-, -, -, -, e13, -, e12, -, e9, -, e8, e10, e11, e14, e15⟩ := equation12 σ hσ
   have K1 : ∀ j ∈ Icc 1 15, u σ 7 ≤ u σ j := by
     intro j hj

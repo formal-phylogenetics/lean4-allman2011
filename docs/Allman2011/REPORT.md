@@ -131,8 +131,8 @@ inequalities of the form `u_i > u_j` … that are not listed in (4)", but gives 
 caterpillar it refers to "arguments similar to those for the balanced tree" (l.510); for the
 pseudocaterpillar it gives no justification (l.551). The claims are true: every pair of classes
 that the inequalities leave incomparable changes order for suitable branch lengths. The
-formalization proves them with explicit branch lengths ([`equation4_exhaustive`](../../Allman2011/FiveTaxa/Balanced.lean#L349),
-[`equation5_exhaustive`](../../Allman2011/FiveTaxa/Caterpillar.lean#L436), [`equation6_exhaustive`](../../Allman2011/FiveTaxa/Pseudocaterpillar.lean#L365)).
+formalization proves them with explicit branch lengths ([`equation4_exhaustive`](../../Allman2011/FiveTaxa/Balanced.lean#L351),
+[`equation5_exhaustive`](../../Allman2011/FiveTaxa/Caterpillar.lean#L439), [`equation6_exhaustive`](../../Allman2011/FiveTaxa/Pseudocaterpillar.lean#L367)).
 
 **E2. Section 4.2.3, l.517–518: the wrong population.** For the pseudocaterpillar
 `(((a,b),(d,e)),c)` the paper says that `T₁₅` "can be realized … by 1, 2, or 3 events occurring in
@@ -178,10 +178,10 @@ the number of trees with a cherry in common in the larger degenerate class", l.9
 of Theorem 9 is one sentence (l.995: "if the root of the species tree has degree greater than 2,
 then its location will be identified by some 5-taxon subtree with the same property"), and it
 inherits E4. All the stated cardinalities and rules hold, and the formal proof uses them in the
-paper's order (shape, then labelling, then lengths): [`appendixC_leastClass`](../../Allman2011/AppendixC/Tables.lean#L772), [`table6`](../../Allman2011/AppendixC/Tables.lean#L673),
-[`table7_classes`](../../Allman2011/AppendixC/Tables.lean#L751), [`appendixC_degenerate`](../../Allman2011/AppendixC/Tables.lean#L873), [`sh_P2_P3_rule`](../../Allman2011/AppendixC/Shapes.lean#L410), [`sh_P5_P7_rule`](../../Allman2011/AppendixC/Shapes.lean#L433), [`ac1_P3_outgroup`](../../Allman2011/AppendixC/StarOneSplit.lean#L67),
-[`ac1_P7_outgroup`](../../Allman2011/AppendixC/StarOneSplit.lean#L81), [`ac1_P9_distinguished`](../../Allman2011/AppendixC/StarOneSplit.lean#L94), [`ac1_P9_outgroup`](../../Allman2011/AppendixC/StarOneSplit.lean#L105), [`ac1_P4_P8_rule`](../../Allman2011/AppendixC/StarOneSplit.lean#L120), [`ac2_T7_rule`](../../Allman2011/AppendixC/TwoSplits.lean#L129),
-[`ac2_balanced_P6_rule`](../../Allman2011/AppendixC/TwoSplits.lean#L195), assembled in [`appC_sameRootedMetricTree`](../../Allman2011/AppendixC/FiveTaxa.lean#L41).
+paper's order (shape, then labelling, then lengths): [`appendixC_leastClass`](../../Allman2011/AppendixC/Tables.lean#L776), [`table6`](../../Allman2011/AppendixC/Tables.lean#L673),
+[`table7_classes`](../../Allman2011/AppendixC/Tables.lean#L755), [`appendixC_degenerate`](../../Allman2011/AppendixC/Tables.lean#L890), [`sh_P2_P3_rule`](../../Allman2011/AppendixC/Shapes.lean#L410), [`sh_P5_P7_rule`](../../Allman2011/AppendixC/Shapes.lean#L433), [`ac1_P3_outgroup`](../../Allman2011/AppendixC/StarOneSplit.lean#L67),
+[`ac1_P7_outgroup`](../../Allman2011/AppendixC/StarOneSplit.lean#L81), [`ac1_P9_distinguished`](../../Allman2011/AppendixC/StarOneSplit.lean#L94), [`ac1_P9_outgroup`](../../Allman2011/AppendixC/StarOneSplit.lean#L105), [`ac1_P4_P8_rule`](../../Allman2011/AppendixC/StarOneSplit.lean#L120), [`ac2_T7_rule`](../../Allman2011/AppendixC/TwoSplits.lean#L131),
+[`ac2_balanced_P6_rule`](../../Allman2011/AppendixC/TwoSplits.lean#L197), assembled in [`appC_sameRootedMetricTree`](../../Allman2011/AppendixC/FiveTaxa.lean#L41).
 
 **E7. Typos.** Twelve Newick strings have unbalanced parentheses, each with an evident correction:
 l.286 `(((a,b):x,c):y,d):z,e)` for `((((a,b):x,c):y,d):z,e)`; l.324 `(((a,b):x,(c,d):y)` for

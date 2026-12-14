@@ -444,6 +444,7 @@ theorem sh_P5_P7_rule (σ : SpeciesTree (Fin 5)) :
   refine ⟨fun h => ?_, fun h => ?_⟩
   · -- `P₅`: Table 7 and the inequalities `u₁ > u₂, u₄ > u₅` of Table 6
     obtain ⟨h12, h14, h25, h45⟩ := (table6 σ).2.2.2.1 h
+    replace h12 := h12.lt; replace h14 := h14.lt; replace h25 := h25.lt; replace h45 := h45.lt
     obtain ⟨-, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15⟩ :=
       rootingDist5_2_7 σ h
     have q3 : u σ 3 = u σ 2 := by rw [e3, e2]
@@ -473,6 +474,7 @@ theorem sh_P5_P7_rule (σ : SpeciesTree (Fin 5)) :
     decide
   · -- `P₇`: Table 7 and the inequalities `u₁ > u₂, u₈ > u₄` of Table 6
     obtain ⟨h12, h18, h24, h84⟩ := (table6 σ).2.2.2.2.2.1 h
+    replace h12 := h12.lt; replace h18 := h18.lt; replace h24 := h24.lt; replace h84 := h84.lt
     obtain ⟨-, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15⟩ :=
       rootingDist5_1_5 σ h
     have q3 : u σ 3 = u σ 2 := by rw [e3, e2]
