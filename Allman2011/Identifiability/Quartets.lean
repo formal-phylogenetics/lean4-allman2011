@@ -1,5 +1,6 @@
 module
 
+public import Phylogenetics.ForMathlib.Data.Finset.Basic
 public import Mathlib
 public import Allman2011.External.Steel1992.Quartets
 public import Phylogenetics.MSC.Basic

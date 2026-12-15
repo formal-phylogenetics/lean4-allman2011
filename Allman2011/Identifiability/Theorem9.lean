@@ -76,10 +76,10 @@ theorem rl_exists_five_not_rootOn_pendant (hX : 5 ≤ Fintype.card X) (σ : Spec
   -- which is not the pendant edge of `ℓ`
   rcases rl_eq_or_eq_compl (σ.restrict S hS).isHierarchy hR1 hR2 h1 h2 with h | h
   · -- `{ℓ} = R ∩ S` would contain `m`
-    exact hmℓ (mem_singleton.1 ((rl_mem_iff_of_subtype_eq h hmS).2 hmR))
+    exact hmℓ (mem_singleton.1 ((Finset.mem_iff_of_subtype_eq h hmS).2 hmR))
   · -- `{ℓ} = Rᶜ ∩ S` would not contain `ℓ`
     rw [← subtype_compl] at h
-    exact mem_compl.1 ((rl_mem_iff_of_subtype_eq h hℓS).1 (mem_singleton_self ℓ)) hℓR
+    exact mem_compl.1 ((Finset.mem_iff_of_subtype_eq h hℓS).1 (mem_singleton_self ℓ)) hℓR
 
 /-- The paper's root location (proof of Theorem 9). If the root `ρ` of `σ` lies on the edge
 `A₁ | A₁ᶜ` of `σ⁻`, and `A | Aᶜ` is another edge of `σ⁻`, then some set `S` of five taxa meeting
@@ -163,7 +163,7 @@ theorem rl_exists_five_not_rootOn (hX : 5 ≤ Fintype.card X) (σ : SpeciesTree 
   -- is `A`
   have hsep : ∀ C ∈ unroot σ.clusters, C.subtype (· ∈ S) = A.subtype (· ∈ S) → C = A := by
     intro C hC hCA
-    have hmem : ∀ y ∈ S, y ∈ C ↔ y ∈ A := fun y hy => rl_mem_iff_of_subtype_eq hCA hy
+    have hmem : ∀ y ∈ S, y ∈ C ↔ y ∈ A := fun y hy => Finset.mem_iff_of_subtype_eq hCA hy
     exact hQ C hC ((hmem a haS).2 ha) ((hmem a' ha'S).2 ha') (fun h => hb ((hmem b hbS).1 h))
       (fun h => hb' ((hmem b' hb'S).1 h))
   -- so if the root of `σ(S)` lay on the edge of `A`, that edge would be `A₁ | A₁ᶜ`

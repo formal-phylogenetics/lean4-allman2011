@@ -99,10 +99,10 @@ theorem rl_nb_exists_five_not_mem_childClusters (hX : 5 ≤ Fintype.card X) (σ 
       exact mem_compl.1 hr (hSR' hrS)
     obtain ⟨R', hR', -, hR'eq⟩ := (rl_mem_childClusters_restrict_iff σ hS hmrca).1 hC
     -- `R' ∩ S = {ℓ}`, so `R' = R`, which contains `m`
-    have hℓR' : ℓ ∈ R' := (rl_mem_iff_of_subtype_eq hR'eq hℓS).2 (mem_singleton_self ℓ)
+    have hℓR' : ℓ ∈ R' := (Finset.mem_iff_of_subtype_eq hR'eq hℓS).2 (mem_singleton_self ℓ)
     have := rl_eq_of_mem_childClusters hH hR hR' hℓR hℓR'
     subst this
-    exact hmℓ (mem_singleton.1 ((rl_mem_iff_of_subtype_eq hR'eq hmS).1 hmR))
+    exact hmℓ (mem_singleton.1 ((Finset.mem_iff_of_subtype_eq hR'eq hmS).1 hmR))
   by_cases hAc1 : #Aᶜ = 1
   · -- the pendant edge `X ∖ {ℓ} | {ℓ}`
     obtain ⟨ℓ, hℓ⟩ := card_eq_one.1 hAc1
@@ -155,8 +155,8 @@ theorem rl_nb_exists_five_not_mem_childClusters (hX : 5 ≤ Fintype.card X) (σ 
         exact hr₁ (mem_singleton.1 (hSR' hr₁S))
       obtain ⟨R', hR', -, hR'eq⟩ := (rl_mem_childClusters_restrict_iff σ hS hmrca).1 hC
       -- `R' ∩ S = A ∩ S` contains `r₁` and `r₂`, so `R' = R₁` contains `r₂`
-      have h1 : r₁ ∈ R' := (rl_mem_iff_of_subtype_eq hR'eq hr₁S).2 ((hmemA r₁).2 hr₁)
-      have h2 : r₂ ∈ R' := (rl_mem_iff_of_subtype_eq hR'eq hr₂S).2 ((hmemA r₂).2 hr₂)
+      have h1 : r₁ ∈ R' := (Finset.mem_iff_of_subtype_eq hR'eq hr₁S).2 ((hmemA r₁).2 hr₁)
+      have h2 : r₂ ∈ R' := (Finset.mem_iff_of_subtype_eq hR'eq hr₂S).2 ((hmemA r₂).2 hr₂)
       have := rl_eq_of_mem_childClusters hH hR₁ hR' hr₁R₁ h1
       subst this
       exact hr₂R₁ h2
@@ -181,10 +181,10 @@ theorem rl_nb_exists_five_not_mem_childClusters (hX : 5 ≤ Fintype.card X) (σ 
         exact mem_compl.1 hr (hSR' hrS)
       obtain ⟨R', hR', -, hR'eq⟩ := (rl_mem_childClusters_restrict_iff σ hS hmrca).1 hC
       -- `R' ∩ S = A ∩ S` contains `m`, so `R' = R`, and it contains `r ∉ R`
-      have hmR' : m ∈ R' := (rl_mem_iff_of_subtype_eq hR'eq hmS).2 ((hmemA m).2 hmℓ)
+      have hmR' : m ∈ R' := (Finset.mem_iff_of_subtype_eq hR'eq hmS).2 ((hmemA m).2 hmℓ)
       have := rl_eq_of_mem_childClusters hH hR hR' hmR hmR'
       subst this
-      exact mem_compl.1 hr ((rl_mem_iff_of_subtype_eq hR'eq hrS).2 ((hmemA r).2 hrℓ))
+      exact mem_compl.1 hr ((Finset.mem_iff_of_subtype_eq hR'eq hrS).2 ((hmemA r).2 hrℓ))
   -- an internal edge: a quartet `aa'|bb'` distinguishing it [Steel 1992, Proposition 6]
   have hA2 : 2 ≤ #A := by
     have := card_pos.2 hAne
@@ -225,7 +225,7 @@ theorem rl_nb_exists_five_not_mem_childClusters (hX : 5 ≤ Fintype.card X) (σ 
   -- `A ∩ S` would be the trace `R' ∩ S` of a child `R'` of the root, which separates `aa'` from
   -- `bb'` as `A` does, so `R' = A`
   obtain ⟨R', hR', -, hR'eq⟩ := (rl_mem_childClusters_restrict_iff σ hS hmrca).1 hC
-  have hmem : ∀ y ∈ S, y ∈ R' ↔ y ∈ A := fun y hy => rl_mem_iff_of_subtype_eq hR'eq hy
+  have hmem : ∀ y ∈ S, y ∈ R' ↔ y ∈ A := fun y hy => Finset.mem_iff_of_subtype_eq hR'eq hy
   have hR'U : R' ∈ unroot σ.clusters :=
     mem_unroot.2 (Or.inl ⟨(mem_childClusters.1 hR').1, rl_ne_univ_of_mem_childClusters hR'⟩)
   have := hQ R' hR'U ((hmem a haS).2 ha) ((hmem a' ha'S).2 ha')

@@ -30,13 +30,6 @@ theorem filter_subtype_mem_eq_subtype (S A : Finset X) :
   rw [mem_filter, mem_subtype, Function.Embedding.coe_subtype]
   exact and_iff_right (mem_univ l)
 
-/-- Two sets with the same trace on `S` contain the same elements of `S`. -/
-theorem mem_iff_of_subtype_eq {S A C : Finset X}
-    (h : C.subtype (· ∈ S) = A.subtype (· ∈ S)) {x : X} (hx : x ∈ S) : x ∈ C ↔ x ∈ A := by
-  have h1 : (⟨x, hx⟩ : S) ∈ C.subtype (· ∈ S) ↔ (⟨x, hx⟩ : S) ∈ A.subtype (· ∈ S) := by
-    rw [h]
-  simpa only [mem_subtype] using h1
-
 /-- On a set `S = {x, y, z}` of three elements, the trace of `A` is `{x, y}` exactly when `A`
 contains `x` and `y` but not `z`. -/
 theorem subtype_eq_pair_iff {S A : Finset X} {x y z : X}
