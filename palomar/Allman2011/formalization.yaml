@@ -99,7 +99,7 @@ related_formalizations:
   - id: "https://github.com/formal-phylogenetics/lean4-phylogenetics"
     relationship: "builds-on"
     note: >-
-      Required at commit 3fcabfd7d191990dda268b0b3968d945b65eb59a: species trees and hierarchies,
+      Required: species trees and hierarchies,
       Kingman's coalescent and Tavare's formula, the multispecies coalescent with its
       marginalization, relabelling and limits, the small named trees, the verified evaluator of the
       gene tree distributions of small species trees, the reconstruction of trees from quartets, and
