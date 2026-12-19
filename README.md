@@ -75,7 +75,7 @@ Section 7).
 
 - `lake build` succeeds with no `sorry` outside the Challenge, no `axiom` and no `native_decide`.
 - [`scripts/Audit.lean`](scripts/Audit.lean) checks that every declaration of this repository and
-  of lean4-phylogenetics, every result of the paper and every theorem compared by Comparator
+  of the libraries it requires, every result of the paper and every theorem compared by Comparator
   depends only on [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext), [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice) and [`Quot.sound`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Quot.sound): `lake env lean scripts/Audit.lean`.
 - [`scripts/route_check.py`](scripts/route_check.py) checks in CI that every formal proof of a
   numbered result uses the results that the paper's proof cites
@@ -92,6 +92,9 @@ Section 7).
   coalescent and Tavaré's formula, the multispecies coalescent with its marginalization, relabelling
   and limits, the small named trees, the verified evaluator of the gene tree distributions of small
   species trees, the reconstruction of trees from quartets, and the counts of trees and shapes.
+- [lean4-phylo-statistics](https://github.com/formal-phylogenetics/lean4-phylo-statistics)
+  (`PhyloStatistics`), at the collection's pinned commit: the library of this paper's hub, which
+  every paper of the hub requires.
 - Mathlib.
 
 ## Palomar
@@ -115,7 +118,7 @@ lake env lake comparator --config palomar/Allman2011/comparator.json
 ```sh
 lake exe cache get    # download Mathlib's build outputs
 lake build            # the library, the Challenge and the Solution
-lake build Phylogenetics && lake env lean scripts/Audit.lean    # the axiom and dependency audit
+lake build Phylogenetics PhyloStatistics && lake env lean scripts/Audit.lean    # the axiom and dependency audit
 ```
 
 Lean and Mathlib `v4.37.0-rc1` ([`lean-toolchain`](lean-toolchain),

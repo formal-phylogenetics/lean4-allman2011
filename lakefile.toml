@@ -16,6 +16,12 @@ name = "Phylogenetics"
 git = "https://github.com/formal-phylogenetics/lean4-phylogenetics"
 rev = "20f36114cc17a2e4a40c12185693c7ceef19c1ce"
 
+# The hub of this paper: The statistical theory of phylogenetic inference.
+[[require]]
+name = "PhyloStatistics"
+git = "https://github.com/formal-phylogenetics/lean4-phylo-statistics"
+rev = "b722bc07e5a3233b310f35912d6ac89e52e1a1ac"
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"

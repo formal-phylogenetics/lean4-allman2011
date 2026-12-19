@@ -21,13 +21,13 @@ jobs:
           df -h /
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
-      # `lake build` builds only the modules of lean4-phylogenetics that this repository imports;
-      # the audit reads all of them (lean4-phylogenetics, docs/CONVENTIONS.md, Section 3).
-      - name: Build the library that the audit reads
-        run: lake build Phylogenetics
+      # `lake build` builds only the modules of the required libraries that this repository
+      # imports; the audit reads all of them (lean4-phylogenetics, docs/CONVENTIONS.md, Section 3).
+      - name: Build the libraries that the audit reads
+        run: lake build Phylogenetics PhyloStatistics
       # The audit sees a module's proofs only through its own `import all` line: every module of
       # Allman2011/ (Basic/, External/ and the paper's library), the paper's Solution in palomar/,
-      # but not the Challenge, and every module of Phylogenetics.
+      # but not the Challenge, and every module of Phylogenetics and of PhyloStatistics.
       - name: Check that the audit imports every module of the libraries
         run: |
           diff <({ find Allman2011 -name '*.lean'; cd palomar && find . -name Solution.lean; } \
@@ -36,6 +36,11 @@ jobs:
           diff <(cd .lake/packages/Phylogenetics && find Phylogenetics -name '*.lean' \
             | sed 's/\.lean$//; s#/#.#g' | sort) \
             <(grep -E '^import all Phylogenetics\.' scripts/Audit.lean | sed 's/^import all //' | sort)
+          diff <(cd .lake/packages/PhyloStatistics \
+            && find PhyloStatistics.lean PhyloStatistics -name '*.lean' \
+            | sed 's/\.lean$//; s#/#.#g' | sort) \
+            <(grep -E '^import all PhyloStatistics(\.|$)' scripts/Audit.lean \
+            | sed 's/^import all //' | sort)
       - name: Audit axioms and dependencies
         run: lake env lean scripts/Audit.lean
       # The routes of the paper's proofs (docs/Allman2011/paper_routes.tsv, from route_check.py

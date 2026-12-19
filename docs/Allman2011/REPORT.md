@@ -25,7 +25,7 @@ Status of the formalization:
   results that the proofs use; the counts of trees of Section 1 are proved there too.
 - `lake build` succeeds with no `sorry` outside [`palomar/Allman2011/Challenge.lean`](../../palomar/Allman2011/Challenge.lean), no `axiom`, and no
   `native_decide`; [`scripts/Audit.lean`](../../scripts/Audit.lean) checks that every declaration of this repository and of
-  lean4-phylogenetics, every numbered result and every theorem compared by Palomar's Comparator depends only on [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext),
+  the libraries it requires, every numbered result and every theorem compared by Palomar's Comparator depends only on [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext),
   [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice) and [`Quot.sound`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Quot.sound).
 - Every proof follows the paper's argument, with one departure, forced by a gap of the paper: the
   choice of five taxa that locates the root on a pendant edge in Theorem 9, and in its extension in

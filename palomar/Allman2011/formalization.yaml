@@ -105,6 +105,9 @@ related_formalizations:
       gene tree distributions of small species trees, the reconstruction of trees from quartets, and
       the counts of trees and shapes. The Challenge restates the definitions it needs in Mathlib's
       vocabulary, and Allman2011/Bridge.lean proves that they agree with the library's.
+  - id: "https://github.com/formal-phylogenetics/lean4-phylo-statistics"
+    relationship: "builds-on"
+    note: "The library of the hub of this paper, on the statistical theory of phylogenetic inference, which every paper of the hub requires."
   - id: "https://github.com/SauersML/Descent"
     relationship: "independent"
     note: >-

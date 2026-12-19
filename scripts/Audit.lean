@@ -6,11 +6,13 @@ public meta import Lean.DocString
 -- traversal (the module system hides them from a plain `import`): every module of `Allman2011/`
 -- (`Basic/`, `External/` and the paper's library) and the paper's Solution in `palomar/`, but not the
 -- Challenge, which holds a copy of the Challenge's definitions under the same names; then every
--- module of `Phylogenetics`, which this repository requires (lean4-phylogenetics,
--- docs/CONVENTIONS.md, Section 3). Generate the lines with
+-- module of `Phylogenetics` and of `PhyloStatistics`, which this repository requires
+-- (lean4-phylogenetics, docs/CONVENTIONS.md, Section 3). Generate the lines with
 --   { find Allman2011 -name '*.lean'; cd palomar && find . -name Solution.lean; } |
 --     sed 's#^\./##; s/\.lean$//; s#/#.#g; s/^/import all /' | sort
 --   (cd .lake/packages/Phylogenetics && find Phylogenetics -name '*.lean') |
+--     sed 's/\.lean$//; s#/#.#g; s/^/import all /' | sort
+--   (cd .lake/packages/PhyloStatistics && find PhyloStatistics.lean PhyloStatistics -name '*.lean') |
 --     sed 's/\.lean$//; s#/#.#g; s/^/import all /' | sort
 import all Allman2011.AppendixA
 import all Allman2011.AppendixC.Ac1Classes
@@ -230,6 +232,7 @@ import all Phylogenetics.Tree.Splits
 import all Phylogenetics.Tree.SplitsEquivalence
 import all Phylogenetics.Tree.Star
 import all Phylogenetics.Tree.XTree
+import all PhyloStatistics
 
 /-!
 # Axiom and dependency audit
@@ -254,14 +257,15 @@ available: the module system does not export them otherwise. The traversal tests
 precomputed set of the library's constants; looking up each constant's module instead
 (`Environment.getModuleIdxFor?`) makes the interpreted script take minutes.
 
-The libraries are this repository's modules and those of `Phylogenetics`, which it requires: the
-audit reads that library's proofs as well, so that one run covers every axiom that a result depends
-on. Several numbered results of the paper are formalized there (the counts of Section 1) and are
-listed under their names in `Phylogenetics`. The cited results are listed both as this repository
-states them in `Allman2011/External/` and as lean4-phylogenetics proves them, since the library's
-helper lemmas reach the latter. Keep one `import all` line per module of the libraries, each on its
-own line: a module that is missing is still imported through the others, but without its proofs,
-and the audit then misses the axioms and the routes inside them. CI checks the list.
+The libraries are this repository's modules and those of `Phylogenetics` and `PhyloStatistics`,
+which it requires: the audit reads their proofs as well, so that one run covers every axiom that a
+result depends on. Several numbered results of the paper are formalized in `Phylogenetics` (the
+counts of Section 1) and are listed under their names there. The cited results are listed both as
+this repository states them in `Allman2011/External/` and as lean4-phylogenetics proves them, since
+the library's helper lemmas reach the latter. Keep one `import all` line per module of the
+libraries, each on its own line: a module that is missing is still imported through the others, but
+without its proofs, and the audit then misses the axioms and the routes inside them. CI checks the
+list.
 -/
 
 open Lean Elab Command
@@ -388,10 +392,12 @@ meta def solutionResults : List Name :=
 meta def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
 /-- Whether `m` is a module of the libraries: under the root `Allman2011` (`Basic/`, `External/`,
-the paper's library and the Solution), but not the Challenge; or a module of `Phylogenetics`, which
-this repository requires, so that one run covers every axiom that a result depends on. -/
+the paper's library and the Solution), but not the Challenge; or a module of `Phylogenetics` or of
+`PhyloStatistics`, which this repository requires, so that one run covers every axiom that a result
+depends on. -/
 meta def isLibraryModule (m : Name) : Bool :=
-  ((`Allman2011).isPrefixOf m && m != `Allman2011.Challenge) || (`Phylogenetics).isPrefixOf m
+  ((`Allman2011).isPrefixOf m && m != `Allman2011.Challenge) || (`Phylogenetics).isPrefixOf m ||
+    (`PhyloStatistics).isPrefixOf m
 
 /-- The constants declared in the library. -/
 meta def libraryConstants (env : Environment) : NameSet := Id.run do
