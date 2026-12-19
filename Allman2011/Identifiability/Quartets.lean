@@ -1,6 +1,8 @@
 module
 
 public import Phylogenetics.ForMathlib.Data.Finset.Basic
+public import Phylogenetics.ForMathlib.Data.Finset.Card
+public import Phylogenetics.Hierarchy.Counts
 public import Mathlib
 public import Allman2011.External.Steel1992.Quartets
 public import Phylogenetics.MSC.Basic
@@ -34,49 +36,6 @@ open Finset
 
 variable {X : Type*} [Fintype X] [DecidableEq X]
 
-/-- Membership in `unroot`: a non-root cluster or the complement of one. -/
-private theorem quart_mem_unroot {G : Finset (Finset X)} {A : Finset X} :
-    A ∈ unroot G ↔ (A ∈ G ∧ A ≠ univ) ∨ (Aᶜ ∈ G ∧ Aᶜ ≠ univ) := by
-  unfold unroot
-  rw [mem_union, mem_erase, mem_image]
-  constructor
-  · rintro (⟨h1, h2⟩ | ⟨B, hB, rfl⟩)
-    · exact Or.inl ⟨h2, h1⟩
-    · rw [mem_erase] at hB
-      right
-      rw [compl_compl]
-      exact ⟨hB.2, hB.1⟩
-  · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
-    · exact Or.inl ⟨h2, h1⟩
-    · exact Or.inr ⟨Aᶜ, mem_erase.2 ⟨h2, h1⟩, compl_compl A⟩
-
-/-- `unroot` is closed under complements. -/
-private theorem quart_compl_mem_unroot {G : Finset (Finset X)} {A : Finset X}
-    (h : A ∈ unroot G) : Aᶜ ∈ unroot G := by
-  rw [quart_mem_unroot] at h ⊢
-  rw [compl_compl]
-  exact h.symm
-
-/-- The sides of the splits of `σ⁻` are nonempty. -/
-private theorem quart_nonempty_of_mem_unroot (σ : SpeciesTree X) {A : Finset X}
-    (h : A ∈ unroot σ.clusters) : A.Nonempty := by
-  rcases quart_mem_unroot.1 h with ⟨h1, _⟩ | ⟨_, h2⟩
-  · exact σ.nonempty_of_mem A h1
-  · rw [ne_empty_iff_nonempty.symm]
-    rintro rfl
-    exact h2 compl_empty
-
-
-/-- The two sides of a split have the same unrooted length. -/
-private theorem quart_unrootedLength_compl (τ : SpeciesTree X) (A : Finset X) :
-    τ.unrootedLength Aᶜ = τ.unrootedLength A := by
-  unfold SpeciesTree.unrootedLength
-  rw [compl_compl]
-  refine sum_congr ?_ fun _ _ => rfl
-  ext C
-  simp only [mem_filter]
-  tauto
-
 /-- If a split `A` of `σ⁻` separates `aa'|bb'`, and `σ` and `σ'` induce the same unrooted tree on
 a set `Q` containing `a, a', b, b'`, then some split of `σ'⁻` separates `aa'|bb'`. -/
 private theorem quart_separating_of_restrict (σ σ' : SpeciesTree X) {A : Finset X}
@@ -102,17 +61,17 @@ private theorem quart_unroot_subset (σ σ' : SpeciesTree X)
       unroot (σ.restrict Q hQ).clusters = unroot (σ'.restrict Q hQ).clusters) :
     unroot σ.clusters ⊆ unroot σ'.clusters := by
   intro A hA
-  have hAne := quart_nonempty_of_mem_unroot σ hA
-  have hAcne := quart_nonempty_of_mem_unroot σ (quart_compl_mem_unroot hA)
+  have hAne := (counts_nonempty_of_mem_unroot σ.isHierarchy hA).1
+  have hAcne := (counts_nonempty_of_mem_unroot σ.isHierarchy (compl_mem_unroot.2 hA)).1
   by_cases h1 : #A ≤ 1
   · obtain ⟨x, rfl⟩ := card_eq_one.1 (le_antisymm h1 (card_pos.2 hAne))
-    refine quart_mem_unroot.2 (Or.inl ⟨σ'.singleton_mem x, ?_⟩)
+    refine mem_unroot.2 (Or.inl ⟨σ'.singleton_mem x, ?_⟩)
     intro hu
     rw [hu, compl_univ] at hAcne
     exact not_nonempty_empty hAcne
   by_cases h2 : #Aᶜ ≤ 1
   · obtain ⟨x, hx⟩ := card_eq_one.1 (le_antisymm h2 (card_pos.2 hAcne))
-    refine quart_mem_unroot.2 (Or.inr ⟨hx ▸ σ'.singleton_mem x, ?_⟩)
+    refine mem_unroot.2 (Or.inr ⟨hx ▸ σ'.singleton_mem x, ?_⟩)
     intro hu
     have : A = ∅ := by rw [← compl_compl A, hu, compl_univ]
     exact hAne.ne_empty this
@@ -125,7 +84,7 @@ private theorem quart_unroot_subset (σ σ' : SpeciesTree X)
   have ha'b : a' ≠ b := by rintro rfl; exact hb ha'
   have ha'b' : a' ≠ b' := by rintro rfl; exact hb' ha'
   exact quart_separating_of_restrict σ σ' hA ha ha' hb hb' hQ (by simp) (by simp) (by simp)
-    (by simp) (h _ hQ (Finset.card_eq_four_of_ne haa hab hab' ha'b ha'b' hbb))
+    (by simp) (h _ hQ (Finset.card_four_of_ne haa hab hab' ha'b ha'b' hbb))
 
 /-- Unrooted metric trees are determined by their quartets. -/
 theorem SpeciesTree.sameUnrootedMetricTree_of_restrict (σ σ' : SpeciesTree X)
@@ -137,7 +96,7 @@ theorem SpeciesTree.sameUnrootedMetricTree_of_restrict (σ σ' : SpeciesTree X)
       (quart_unroot_subset σ' σ fun Q hQ hQ4 => (h Q hQ hQ4).1.symm)
   refine ⟨hU, ?_⟩
   intro A hA hA₁ hA₂
-  have hAne := quart_nonempty_of_mem_unroot σ hA
+  have hAne := (counts_nonempty_of_mem_unroot σ.isHierarchy hA).1
   obtain ⟨a, ha, a', ha', b, hb, b', hb', haa, hbb, huniq⟩ :=
     External.Steel1992.exists_distinguishing_quartet σ hA hA₁ hA₂
   rw [mem_compl] at hb hb'
@@ -151,7 +110,7 @@ theorem SpeciesTree.sameUnrootedMetricTree_of_restrict (σ σ' : SpeciesTree X)
   have ha'Q : a' ∈ Q := by simp [hQdef]
   have hbQ : b ∈ Q := by simp [hQdef]
   have hb'Q : b' ∈ Q := by simp [hQdef]
-  obtain ⟨hUQ, hLQ⟩ := h Q hQ (hQdef ▸ Finset.card_eq_four_of_ne haa hab hab' ha'b ha'b' hbb)
+  obtain ⟨hUQ, hLQ⟩ := h Q hQ (hQdef ▸ Finset.card_four_of_ne haa hab hab' ha'b ha'b' hbb)
   -- the split of the induced quartet tree induced by `A`
   have hC₀ : A.subtype (· ∈ Q) ∈ unroot (σ.restrict Q hQ).clusters := by
     rw [SpeciesTree.restrict_unroot]
@@ -190,13 +149,13 @@ theorem SpeciesTree.sameUnrootedMetricTree_of_restrict (σ σ' : SpeciesTree X)
           have hB2 : Bᶜ.subtype (· ∈ Q) = A.subtype (· ∈ Q) := by
             rw [Phylogenetics.subtype_compl, hB1, compl_compl]
           have key : ∀ x ∈ Q, x ∈ Bᶜ ↔ x ∈ A := fun x hx => Finset.mem_iff_of_subtype_eq hB2 hx
-          have := huniqτ Bᶜ (quart_compl_mem_unroot hB) ((key a haQ).2 ha) ((key a' ha'Q).2 ha')
+          have := huniqτ Bᶜ (compl_mem_unroot.2 hB) ((key a haQ).2 ha) ((key a' ha'Q).2 ha')
             (fun h => hb ((key b hbQ).1 h)) (fun h => hb' ((key b' hb'Q).1 h))
           rw [← this, compl_compl]
       · rintro (rfl | rfl)
         · exact ⟨hAτ, Or.inl rfl⟩
-        · exact ⟨quart_compl_mem_unroot hAτ, Or.inr (Phylogenetics.subtype_compl _)⟩
-    rw [hfilter, sum_pair hAA, quart_unrootedLength_compl]
+        · exact ⟨compl_mem_unroot.2 hAτ, Or.inr (Phylogenetics.subtype_compl _)⟩
+    rw [hfilter, sum_pair hAA, SpeciesTree.unrootedLength_compl]
     ring
   have hA' : A ∈ unroot σ'.clusters := hU ▸ hA
   have huniq' : ∀ C ∈ unroot σ'.clusters, a ∈ C → a' ∈ C → b ∉ C → b' ∉ C → C = A := by

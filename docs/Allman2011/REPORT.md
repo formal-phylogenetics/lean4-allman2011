@@ -79,7 +79,7 @@ the formalization reads it as a quartet `aa'|bb'` for which `e` is the only edge
 separating `aa'` from `bb'` ([`External.Steel1992.exists_distinguishing_quartet`](../../Allman2011/External/Steel1992/Quartets.lean#L50)), which is what the argument needs.
 Corollary 6 combines the reconstruction with its own argument for the edge lengths ("each
 internal edge of `ψ⁻` is the internal edge for some induced quartet tree"), which is
-[`SpeciesTree.sameUnrootedMetricTree_of_restrict`](../../Allman2011/Identifiability/Quartets.lean#L131) in [`Allman2011/Identifiability/Quartets.lean`](../../Allman2011/Identifiability/Quartets.lean).
+[`SpeciesTree.sameUnrootedMetricTree_of_restrict`](../../Allman2011/Identifiability/Quartets.lean#L90) in [`Allman2011/Identifiability/Quartets.lean`](../../Allman2011/Identifiability/Quartets.lean).
 
 ### Cited results stated in the paper and proved as its results
 

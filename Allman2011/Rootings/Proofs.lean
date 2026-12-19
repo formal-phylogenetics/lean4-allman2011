@@ -27,11 +27,6 @@ open Finset Phylogenetics.Computation
 
 /-! ### Comparing families of clusters by their bitmasks -/
 
-theorem root_famMask_eq_iff (a b : List ℕ) :
-    root_famMask a = root_famMask b ↔ sameSet a b = true := by
-  rw [root_famMask_eq_iff_sameSet]
-  rfl
-
 /-- `collect`, comparing families by their bitmasks. -/
 def root_collect (M : List CTerm) (u : List ℕ) : List (ℚ × List (ℕ × ℕ)) :=
   (M.filter fun τ => root_famMask τ.forest == root_famMask u).map fun τ =>
@@ -42,7 +37,7 @@ theorem root_collect_eq (M : List CTerm) (u : List ℕ) : root_collect M u = col
   congr 1
   apply List.filter_congr
   intro τ _
-  rw [Bool.eq_iff_iff, beq_iff_eq, root_famMask_eq_iff]
+  rw [Bool.eq_iff_iff, beq_iff_eq, root_famMask_eq_iff_sameSet]
 
 /-! ### Comparing polynomials by combining like terms -/
 
@@ -151,11 +146,10 @@ theorem root_u5 (τ : SpeciesTree (Fin 5)) {H : Finset (Finset (Fin 5))} (hτ : 
     (T : PTree) (hwf : T.wfB 5 H = true) (htop : T.code = 31)
     {P₁ P₂ P₃ P₄ P₅ P₆ P₇ P₈ P₉ P₁₀ P₁₁ P₁₂ P₁₃ P₁₄ P₁₅ : List (ℚ × List (ℕ × ℕ))}
     (hc : root_certsB 5 (T.unrootedL 5 5 id)
-      [(root_T5code 1, P₁), (root_T5code 2, P₂), (root_T5code 3, P₃), (root_T5code 4, P₄),
-       (root_T5code 5, P₅), (root_T5code 6, P₆), (root_T5code 7, P₇), (root_T5code 8, P₈),
-       (root_T5code 9, P₉), (root_T5code 10, P₁₀), (root_T5code 11, P₁₁),
-       (root_T5code 12, P₁₂), (root_T5code 13, P₁₃), (root_T5code 14, P₁₄),
-       (root_T5code 15, P₁₅)] = true) :
+      [(T5code 1, P₁), (T5code 2, P₂), (T5code 3, P₃), (T5code 4, P₄), (T5code 5, P₅),
+       (T5code 6, P₆), (T5code 7, P₇), (T5code 8, P₈), (T5code 9, P₉), (T5code 10, P₁₀),
+       (T5code 11, P₁₁), (T5code 12, P₁₂), (T5code 13, P₁₃), (T5code 14, P₁₄),
+       (T5code 15, P₁₅)] = true) :
     u τ 1 = evalPoly τ.length P₁ ∧ u τ 2 = evalPoly τ.length P₂ ∧
     u τ 3 = evalPoly τ.length P₃ ∧ u τ 4 = evalPoly τ.length P₄ ∧
     u τ 5 = evalPoly τ.length P₅ ∧ u τ 6 = evalPoly τ.length P₆ ∧
@@ -164,13 +158,12 @@ theorem root_u5 (τ : SpeciesTree (Fin 5)) {H : Finset (Finset (Fin 5))} (hτ : 
     u τ 11 = evalPoly τ.length P₁₁ ∧ u τ 12 = evalPoly τ.length P₁₂ ∧
     u τ 13 = evalPoly τ.length P₁₃ ∧ u τ 14 = evalPoly τ.length P₁₄ ∧
     u τ 15 = evalPoly τ.length P₁₅ := by
-  have key : ∀ i ∈ Icc 1 15, ∀ P, (root_T5code i, P) ∈
-      [(root_T5code 1, P₁), (root_T5code 2, P₂), (root_T5code 3, P₃), (root_T5code 4, P₄),
-       (root_T5code 5, P₅), (root_T5code 6, P₆), (root_T5code 7, P₇), (root_T5code 8, P₈),
-       (root_T5code 9, P₉), (root_T5code 10, P₁₀), (root_T5code 11, P₁₁),
-       (root_T5code 12, P₁₂), (root_T5code 13, P₁₃), (root_T5code 14, P₁₄),
-       (root_T5code 15, P₁₅)] → u τ i = evalPoly τ.length P :=
-    fun i hi P hm => root_unrootedDist_eq_evalPoly τ hτ T hwf htop hc hm (root_decF_T5code hi)
+  have key : ∀ i ∈ Icc 1 15, ∀ P, (T5code i, P) ∈
+      [(T5code 1, P₁), (T5code 2, P₂), (T5code 3, P₃), (T5code 4, P₄), (T5code 5, P₅),
+       (T5code 6, P₆), (T5code 7, P₇), (T5code 8, P₈), (T5code 9, P₉), (T5code 10, P₁₀),
+       (T5code 11, P₁₁), (T5code 12, P₁₂), (T5code 13, P₁₃), (T5code 14, P₁₄),
+       (T5code 15, P₁₅)] → u τ i = evalPoly τ.length P :=
+    fun i hi P hm => root_unrootedDist_eq_evalPoly τ hτ T hwf htop hc hm (decF_T5code i hi)
   refine ⟨key 1 (by decide) _ (by simp), key 2 (by decide) _ (by simp),
     key 3 (by decide) _ (by simp), key 4 (by decide) _ (by simp), key 5 (by decide) _ (by simp),
     key 6 (by decide) _ (by simp), key 7 (by decide) _ (by simp), key 8 (by decide) _ (by simp),
@@ -179,12 +172,7 @@ theorem root_u5 (τ : SpeciesTree (Fin 5)) {H : Finset (Finset (Fin 5))} (hτ : 
     key 13 (by decide) _ (by simp), key 14 (by decide) _ (by simp),
     key 15 (by decide) _ (by simp)⟩
 
-theorem root_decC5_3 : decC 5 3 = {0, 1} := by decide +kernel
-theorem root_decC5_7 : decC 5 7 = {0, 1, 2} := by decide +kernel
-theorem root_decC5_15 : decC 5 15 = {0, 1, 2, 3} := by decide +kernel
 theorem root_decC5_23 : decC 5 23 = {0, 1, 2, 4} := by decide +kernel
-theorem root_decC5_24 : decC 5 24 = {3, 4} := by decide +kernel
-theorem root_decC5_27 : decC 5 27 = {0, 1, 3, 4} := by decide +kernel
 theorem root_decC5_28 : decC 5 28 = {2, 3, 4} := by decide +kernel
 theorem root_decC5_29 : decC 5 29 = {0, 2, 3, 4} := by decide +kernel
 theorem root_decC5_30 : decC 5 30 = {1, 2, 3, 4} := by decide +kernel
@@ -197,17 +185,17 @@ theorem root_q4 (τ : SpeciesTree (Fin 4)) {H : Finset (Finset (Fin 4))} (hτ : 
     (T : PTree) (hwf : T.wfB 4 H = true) (htop : T.code = 15)
     {P₁ P₂ P₃ : List (ℚ × List (ℕ × ℕ))}
     (hc : root_certsB 4 (T.unrootedL 4 4 id)
-      [(root_Q4code 3, P₁), (root_Q4code 5, P₂), (root_Q4code 9, P₃)] = true) :
+      [(quartetCode 3, P₁), (quartetCode 5, P₂), (quartetCode 9, P₃)] = true) :
     τ.unrootedDist id (treeOfClusters {{0, 1}}) = evalPoly τ.length P₁ ∧
     τ.unrootedDist id (treeOfClusters {{0, 2}}) = evalPoly τ.length P₂ ∧
     τ.unrootedDist id (treeOfClusters {{0, 3}}) = evalPoly τ.length P₃ :=
-  ⟨root_unrootedDist_eq_evalPoly τ hτ T hwf htop hc (t := (root_Q4code 3, P₁))
-      List.mem_cons_self root_decF_Q4code_3,
-    root_unrootedDist_eq_evalPoly τ hτ T hwf htop hc (t := (root_Q4code 5, P₂))
-      (List.mem_cons_of_mem _ List.mem_cons_self) root_decF_Q4code_5,
-    root_unrootedDist_eq_evalPoly τ hτ T hwf htop hc (t := (root_Q4code 9, P₃))
+  ⟨root_unrootedDist_eq_evalPoly τ hτ T hwf htop hc (t := (quartetCode 3, P₁))
+      List.mem_cons_self decF_quartetCode_3,
+    root_unrootedDist_eq_evalPoly τ hτ T hwf htop hc (t := (quartetCode 5, P₂))
+      (List.mem_cons_of_mem _ List.mem_cons_self) decF_quartetCode_5,
+    root_unrootedDist_eq_evalPoly τ hτ T hwf htop hc (t := (quartetCode 9, P₃))
       (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))
-      root_decF_Q4code_9⟩
+      decF_quartetCode_9⟩
 
 theorem root_decC4_3 : decC 4 3 = {0, 1} := by decide +kernel
 theorem root_decC4_12 : decC 4 12 = {2, 3} := by decide +kernel
@@ -219,9 +207,9 @@ theorem root_decC4_12 : decC 4 12 = {2, 3} := by decide +kernel
 the context. -/
 macro "root_finish" : tactic => `(tactic| (
   try dsimp only
-  simp only [*, evalPoly_cons, evalPoly_nil, monoVal_cons, monoVal_nil, root_decC5_3,
-    root_decC5_7, root_decC5_15, root_decC5_23, root_decC5_24, root_decC5_27, root_decC5_28,
-    root_decC5_29, root_decC5_30, root_decC4_3, root_decC4_12]
+  simp only [*, evalPoly_cons, evalPoly_nil, monoVal_cons, monoVal_nil, decC_5_3, decC_5_7,
+    decC_5_15, root_decC5_23, decC_5_24, decC_5_27, root_decC5_28, root_decC5_29, root_decC5_30,
+    root_decC4_3, root_decC4_12]
   push_cast
   repeat' apply And.intro
   all_goals ring))

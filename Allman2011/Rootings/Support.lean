@@ -2,6 +2,8 @@ module
 
 public import Mathlib
 public import Phylogenetics.Computation.Codes
+public import Phylogenetics.Computation.FiveTaxa
+public import Phylogenetics.Computation.FourTaxa
 public import Phylogenetics.MSC.History
 public import Phylogenetics.MSC.Relabel
 public import Phylogenetics.MSC.Small
@@ -50,14 +52,6 @@ theorem root_exists_code {n : ℕ} (A : Finset (Fin n)) : ∃ c, c < 2 ^ n ∧ d
     refine ⟨2 ^ (a : ℕ) ||| c, Nat.or_lt_two_pow (Nat.pow_lt_pow_right (by norm_num) a.2) hc, ?_⟩
     rw [decC_or, decC_two_pow a.2, Finset.insert_eq]
 
-/-- Whether two code lists have the same elements. -/
-def root_sameSet (a b : List ℕ) : Bool := a.all (· ∈ b) && b.all (· ∈ a)
-
-theorem root_decF_eq_iff_sameSet {n : ℕ} {a b : List ℕ} (ha : Valid n a) (hb : Valid n b) :
-    decF n a = decF n b ↔ root_sameSet a b = true := by
-  rw [decF_eq_iff ha hb]
-  simp [root_sameSet, List.all_eq_true]
-
 /-- The bitmask of a list of codes: bit `c` is set for each code `c` of the list. -/
 def root_famMask (l : List ℕ) : ℕ := l.foldr (fun c acc => 2 ^ c ||| acc) 0
 
@@ -74,8 +68,8 @@ theorem root_testBit_famMask (l : List ℕ) (c : ℕ) :
     · simp [h, Ne.symm h]
 
 theorem root_famMask_eq_iff_sameSet (a b : List ℕ) :
-    root_famMask a = root_famMask b ↔ root_sameSet a b = true := by
-  simp only [root_sameSet, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq]
+    root_famMask a = root_famMask b ↔ sameSet a b = true := by
+  simp only [sameSet, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq]
   constructor
   · intro h
     have hm : ∀ c, c ∈ a ↔ c ∈ b := fun c => by
@@ -90,7 +84,7 @@ theorem root_famMask_eq_iff_sameSet (a b : List ℕ) :
 
 theorem root_decF_eq_iff_famMask {n : ℕ} {a b : List ℕ} (ha : Valid n a) (hb : Valid n b) :
     decF n a = decF n b ↔ root_famMask a = root_famMask b := by
-  rw [root_decF_eq_iff_sameSet ha hb, root_famMask_eq_iff_sameSet]
+  rw [decF_eq_iff_sameSet ha hb, root_famMask_eq_iff_sameSet]
 
 /-! ### The enumeration -/
 
@@ -341,77 +335,13 @@ theorem root_isBinHier_of_binHierB {n : ℕ} {l : List ℕ} (h : root_binHierB n
     · exact ⟨decC n a, decC_mem_decF ha, decC n b, decC_mem_decF hb',
         (decC_disjoint_iff (hv a ha)).2 hab, (decC_or n a b).symm⟩
 
-/-! ### The gene trees on four and five taxa -/
-
-/-- The codes of the rooted tree on `Fin 5` with the nontrivial clusters of codes `a` and `b`. -/
-def root_hier5 (a b : ℕ) : List ℕ := [a, b, 1, 2, 4, 8, 16, 31]
-
-/-- The codes of `T5 i`. -/
-def root_T5code : ℕ → List ℕ
-  | 1 => unrootL 5 (root_hier5 3 7)
-  | 2 => unrootL 5 (root_hier5 3 11)
-  | 3 => unrootL 5 (root_hier5 3 19)
-  | 4 => unrootL 5 (root_hier5 5 7)
-  | 5 => unrootL 5 (root_hier5 5 13)
-  | 6 => unrootL 5 (root_hier5 5 21)
-  | 7 => unrootL 5 (root_hier5 9 11)
-  | 8 => unrootL 5 (root_hier5 9 13)
-  | 9 => unrootL 5 (root_hier5 9 25)
-  | 10 => unrootL 5 (root_hier5 17 19)
-  | 11 => unrootL 5 (root_hier5 17 21)
-  | 12 => unrootL 5 (root_hier5 17 25)
-  | 13 => unrootL 5 (root_hier5 6 7)
-  | 14 => unrootL 5 (root_hier5 10 11)
-  | 15 => unrootL 5 (root_hier5 18 19)
-  | _ => []
-
-theorem root_decF_T5code_1 : decF 5 (root_T5code 1) = T5 1 := by decide +kernel
-theorem root_decF_T5code_2 : decF 5 (root_T5code 2) = T5 2 := by decide +kernel
-theorem root_decF_T5code_3 : decF 5 (root_T5code 3) = T5 3 := by decide +kernel
-theorem root_decF_T5code_4 : decF 5 (root_T5code 4) = T5 4 := by decide +kernel
-theorem root_decF_T5code_5 : decF 5 (root_T5code 5) = T5 5 := by decide +kernel
-theorem root_decF_T5code_6 : decF 5 (root_T5code 6) = T5 6 := by decide +kernel
-theorem root_decF_T5code_7 : decF 5 (root_T5code 7) = T5 7 := by decide +kernel
-theorem root_decF_T5code_8 : decF 5 (root_T5code 8) = T5 8 := by decide +kernel
-theorem root_decF_T5code_9 : decF 5 (root_T5code 9) = T5 9 := by decide +kernel
-theorem root_decF_T5code_10 : decF 5 (root_T5code 10) = T5 10 := by decide +kernel
-theorem root_decF_T5code_11 : decF 5 (root_T5code 11) = T5 11 := by decide +kernel
-theorem root_decF_T5code_12 : decF 5 (root_T5code 12) = T5 12 := by decide +kernel
-theorem root_decF_T5code_13 : decF 5 (root_T5code 13) = T5 13 := by decide +kernel
-theorem root_decF_T5code_14 : decF 5 (root_T5code 14) = T5 14 := by decide +kernel
-theorem root_decF_T5code_15 : decF 5 (root_T5code 15) = T5 15 := by decide +kernel
-
-theorem root_decF_T5code {i : ℕ} (hi : i ∈ Icc 1 15) : decF 5 (root_T5code i) = T5 i := by
-  rw [mem_Icc] at hi
-  obtain ⟨h1, h15⟩ := hi
-  interval_cases i
-  exacts [root_decF_T5code_1, root_decF_T5code_2, root_decF_T5code_3, root_decF_T5code_4,
-    root_decF_T5code_5, root_decF_T5code_6, root_decF_T5code_7, root_decF_T5code_8,
-    root_decF_T5code_9, root_decF_T5code_10, root_decF_T5code_11, root_decF_T5code_12,
-    root_decF_T5code_13, root_decF_T5code_14, root_decF_T5code_15]
-
-theorem root_valid_T5code {i : ℕ} (hi : i ∈ Icc 1 15) : Valid 5 (root_T5code i) := by
-  rw [mem_Icc] at hi
-  obtain ⟨h1, h15⟩ := hi
-  interval_cases i <;> decide +kernel
-
-/-- The codes of the quartet tree `treeOfClusters {A}` on `Fin 4`, `a` being the code of `A`. -/
-def root_Q4code (a : ℕ) : List ℕ := unrootL 4 [a, 1, 2, 4, 8, 15]
-
-theorem root_decF_Q4code_3 : decF 4 (root_Q4code 3) = treeOfClusters {{0, 1}} := by
-  decide +kernel
-theorem root_decF_Q4code_5 : decF 4 (root_Q4code 5) = treeOfClusters {{0, 2}} := by
-  decide +kernel
-theorem root_decF_Q4code_9 : decF 4 (root_Q4code 9) = treeOfClusters {{0, 3}} := by
-  decide +kernel
-
 /-! ### The support of the unrooted gene tree distributions on four and five taxa -/
 
 /-- The unrooted versions of the binary hierarchies on `Fin 5` are the trees `T5 i`. -/
 def root_checkT5 : Bool :=
   (root_binEnum 4 31).all fun l => decide (Valid 5 l) &&
-    (List.range' 1 15).any fun i => decide (Valid 5 (root_T5code i)) &&
-      root_famMask (unrootL 5 l) == root_famMask (root_T5code i)
+    (List.range' 1 15).any fun i => decide (Valid 5 (T5code i)) &&
+      root_famMask (unrootL 5 l) == root_famMask (T5code i)
 
 theorem root_checkT5_eq : root_checkT5 = true := by decide +kernel
 
@@ -429,14 +359,14 @@ theorem root_unrootedDist_eq_zero_five (τ : SpeciesTree (Fin 5)) (T : Finset (F
     have hi' : i ∈ Icc 1 15 := mem_Icc.2 ⟨hi.1, by omega⟩
     apply hT i hi'
     rw [← hG, ← decF_unrootL hv, (root_decF_eq_iff_famMask (valid_unrootL hv) hvi).2 hs,
-      root_decF_T5code hi']
+      decF_T5code i hi']
   · rfl
 
 /-- The unrooted versions of the binary hierarchies on `Fin 4` are the three quartet trees. -/
 def root_checkQ4 : Bool :=
   (root_binEnum 3 15).all fun l => decide (Valid 4 l) &&
-    [3, 5, 9].any fun a => decide (Valid 4 (root_Q4code a)) &&
-      root_famMask (unrootL 4 l) == root_famMask (root_Q4code a)
+    [3, 5, 9].any fun a => decide (Valid 4 (quartetCode a)) &&
+      root_famMask (unrootL 4 l) == root_famMask (quartetCode a)
 
 theorem root_checkQ4_eq : root_checkQ4 = true := by decide +kernel
 
@@ -453,13 +383,13 @@ theorem root_unrootedDist_eq_zero_four (τ : SpeciesTree (Fin 4)) (T : Finset (F
     simp only [root_checkQ4, List.all_eq_true, Bool.and_eq_true, decide_eq_true_eq,
       List.any_eq_true, beq_iff_eq] at h
     obtain ⟨hv, a, ha, hva, hs⟩ := h l hl
-    have e : T = decF 4 (root_Q4code a) := by
+    have e : T = decF 4 (quartetCode a) := by
       rw [← hG, ← decF_unrootL hv, (root_decF_eq_iff_famMask (valid_unrootL hv) hva).2 hs]
     simp only [List.mem_cons, List.not_mem_nil, or_false] at ha
     rcases ha with rfl | rfl | rfl
-    · exact hT.1 (e.trans root_decF_Q4code_3)
-    · exact hT.2.1 (e.trans root_decF_Q4code_5)
-    · exact hT.2.2 (e.trans root_decF_Q4code_9)
+    · exact hT.1 (e.trans decF_quartetCode_3)
+    · exact hT.2.1 (e.trans decF_quartetCode_5)
+    · exact hT.2.2 (e.trans decF_quartetCode_9)
   · rfl
 
 /-! ### Tables of all binary hierarchies -/
@@ -528,7 +458,7 @@ theorem root_u_eq_sum (σ : SpeciesTree (Fin 5)) (R : ℕ → Finset (Finset (Fi
     (hc : root_tableB 5 ((List.range' 1 N).map code) = true) {i : ℕ} (hi : i ∈ Icc 1 15)
     {js : List ℕ}
     (hjs : (List.range' 1 N).filter
-      (fun j => root_famMask (unrootL 5 (code j)) == root_famMask (root_T5code i)) = js) :
+      (fun j => root_famMask (unrootL 5 (code j)) == root_famMask (T5code i)) = js) :
     u σ i = (js.map fun j => σ.rootedDist id (R j)).sum := by
   obtain ⟨hbin, hnd, hcomp⟩ := root_tableB_spec hc
   rw [u, root_unrootedDist_eq_sum σ _ hcomp hnd, List.map_map, ← hjs, List.sum_map_filter_eq_sum_map_ite]
@@ -540,9 +470,9 @@ theorem root_u_eq_sum (σ : SpeciesTree (Fin 5)) (R : ℕ → Finset (Finset (Fi
       simp only [root_tableB, Bool.and_eq_true] at hc; exact hc.1.1) _
         (List.mem_map.2 ⟨j, hj, rfl⟩))
   have e : unroot (decF 5 (code j)) = T5 i ↔
-      (root_famMask (unrootL 5 (code j)) == root_famMask (root_T5code i)) = true := by
-    rw [← decF_unrootL hv, ← root_decF_T5code hi, beq_iff_eq]
-    exact root_decF_eq_iff_famMask (valid_unrootL hv) (root_valid_T5code hi)
+      (root_famMask (unrootL 5 (code j)) == root_famMask (T5code i)) = true := by
+    rw [← decF_unrootL hv, ← decF_T5code i hi, beq_iff_eq]
+    exact root_decF_eq_iff_famMask (valid_unrootL hv) (valid_T5code i hi)
   exact if_congr e (by rw [hR j hj']) rfl
 
 end Allman2011

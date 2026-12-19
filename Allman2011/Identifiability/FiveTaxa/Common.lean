@@ -3,6 +3,7 @@ module
 public import Allman2011.Rootings.Statements
 public import Phylogenetics.MSC.Classify
 public import Allman2011.Basic.Analysis.SpecialFunctions.Exp
+public import Phylogenetics.Hierarchy.RootLocation
 
 /-!
 # Five taxa: common helpers
@@ -38,25 +39,16 @@ theorem five_exp_bounds (τ : SpeciesTree X) {A : Finset X} (hA : A ∈ τ.clust
 theorem five_unrootedLength_mem (τ : SpeciesTree X) {S T : Finset X} (hST : Sᶜ = T)
     (hS : S ∈ τ.clusters) (hSu : S ≠ univ) (hT : T ∉ τ.clusters) :
     τ.unrootedLength S = τ.length S := by
-  unfold SpeciesTree.unrootedLength
-  rw [Finset.sum_eq_single_of_mem S (mem_filter.2 ⟨hS, hSu, Or.inl rfl⟩)]
-  intro C hCf hCS
-  obtain ⟨hC, -, hC'⟩ := mem_filter.1 hCf
-  rcases hC' with rfl | rfl
-  · exact absurd rfl hCS
-  · exact absurd (hST ▸ hC) hT
+  subst hST
+  exact rl_unrootedLength_eq_length τ hS hSu hT
 
 /-- The length of the split `S | T` (`T = Sᶜ`) when `T` is a cluster and `S` is not. -/
 theorem five_unrootedLength_compl_mem (τ : SpeciesTree X) {S T : Finset X} (hST : Sᶜ = T)
     (hT : T ∈ τ.clusters) (hTu : T ≠ univ) (hS : S ∉ τ.clusters) :
     τ.unrootedLength S = τ.length T := by
-  unfold SpeciesTree.unrootedLength
-  rw [Finset.sum_eq_single_of_mem T (mem_filter.2 ⟨hT, hTu, Or.inr hST.symm⟩)]
-  intro C hCf hCT
-  obtain ⟨hC, -, hC'⟩ := mem_filter.1 hCf
-  rcases hC' with rfl | rfl
-  · exact absurd hC hS
-  · exact absurd hST hCT
+  subst hST
+  rw [← τ.unrootedLength_compl S]
+  exact rl_unrootedLength_eq_length τ hT hTu (by rwa [compl_compl])
 
 /-- The length of the split `S | T` (`T = Sᶜ`) when both `S` and `T` are clusters (the root lies
 on the edge of the split). -/

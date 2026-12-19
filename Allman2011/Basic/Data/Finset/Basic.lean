@@ -57,13 +57,6 @@ theorem subtype_eq_pair_iff {S A : Finset X} {x y z : X}
     · simp [hyA]
     · simp [hzA, hxz.symm, hyz.symm]
 
-/-- Four distinct elements form a set of four elements. -/
-theorem card_eq_four_of_ne {a a' b b' : X} (haa : a ≠ a') (hab : a ≠ b) (hab' : a ≠ b')
-    (ha'b : a' ≠ b) (ha'b' : a' ≠ b') (hbb : b ≠ b') : #({a, a', b, b'} : Finset X) = 4 := by
-  rw [card_insert_of_notMem, card_insert_of_notMem, card_pair hbb]
-  · simp [ha'b, ha'b']
-  · simp [haa, hab, hab']
-
 /-- The complement of the image of `A` under an equivalence is the image of the complement. -/
 theorem compl_map_equiv [Fintype X] {Y : Type*} [Fintype Y] [DecidableEq Y] (e : X ≃ Y)
     (A : Finset X) : (A.map e.toEmbedding)ᶜ = Aᶜ.map e.toEmbedding := by
